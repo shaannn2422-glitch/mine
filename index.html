@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Deepjot ❤️ Navjot</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff5f9e, #ff9a9e);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    overflow: hidden;
+}
+
+.slider {
+    width: 90%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.slide { display: none; }
+.slide.active { display: block; }
+
+h1, h2 { margin-bottom: 15px; }
+p { font-size: 1.1em; line-height: 1.5; }
+
+img, video {
+    width: 100%;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.next {
+    background: white;
+    color: #ff3f7f;
+}
+
+.buttons {
+    position: relative;
+    height: 80px;
+    margin-top: 20px;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff3f7f;
+    margin-right: 15px;
+}
+
+#noBtn {
+    background: #ff3f7f;
+    color: white;
+    position: absolute;
+}
+
+#finalMessage {
+    display: none;
+    font-size: 1.4em;
+    margin-top: 25px;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 6s linear forwards;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider">
+
+<!-- Slide 1 -->
+<div class="slide active">
+    <h1>Hey Deepjot </h1>
+ <img src="1.jpg" alt="Deepjot">
+
+    <p>
+        Before you scroll any further…<br>
+       I am all yours....<BR> ਤੇਰਾ ਨਵਜੋਤ❤️
+    </p>
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+    <h2>You know what???</h2>
+    <p>
+        Some people come into our lives casually…<br>
+        and some change things without even trying <br><br>
+        You were definitely the second one who really changed my life to something to reside in with you.
+    </p>
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+    <h2>21 October 2023</h2>
+<h3> the day when you literally just accepted my snapchat request or may be i made you accept it. </h3>
+    <p>
+        The day we first met.<br><br>
+        From the very beginning, there was something different —<br>
+        a curiosity, a spark, a connection that just felt… <BR>right     </p>
+ <img src="2.jpg" alt="Deepjot">
+
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+    <h2> 14 December 2025, An unforgettable memory </h2>
+    <img src="6.jpg" alt="Deepjot">
+    <p>
+       My dearest Deepjot, every moment with you feels like a beautiful dream. 
+                Your smile lights up my world, and your laughter is my favorite melody. 
+                This Valentine's Day, I want to make it extra special by officially asking you...<br>    </p>
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+    <h2>A Message From My Heart 💌</h2>
+    <p id="typewriter"></p>
+
+ 
+    <button class="next" onclick="nextSlide()">Next ➡️</button>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+    <h2>One Last Thing </h2>
+  
+<h3>
+To the most beautiful person i ever met; to the most beautiful soul and to the essence of my life;<BR> Mrs. DEEPJOT NAVJOT SINGH,<br> will you be my valentine forever, will you let me carry you in my arms forever~ from sorrow to happiness, from darkness to light and ultimately towards peace, Till the very end of our lives. </h3>
+<BR>Yours, <BR>
+NAVJOT SINGH <BR>
+ਤੇਰਾ ਨਵਜੋਤ~
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">YES 💖</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 🙈</button>
+    </div>
+
+    <div id="finalMessage">
+        💕 Thankyouuuu!! I already knew its yes always 🫂🧿 💕<br>
+        <br>
+        I  just can’t wait to hug you so tightly and so closely ❤️
+    </div>
+</div>
+
+</div>
+
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function nextSlide() {
+    slides[currentSlide].classList.remove("active");
+    currentSlide++;
+    slides[currentSlide].classList.add("active");
+}
+
+/* NO button */
+function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    const container = document.querySelector(".buttons");
+    noBtn.style.left = Math.random() * (container.offsetWidth - noBtn.offsetWidth) + "px";
+    noBtn.style.top = Math.random() * (container.offsetHeight - noBtn.offsetHeight) + "px";
+}
+
+/* YES */
+function yesClicked() {
+    document.getElementById("finalMessage").style.display = "block";
+}
+
+/* Typewriter text */
+const message = `
+Deepjot,
+
+From the first day we met,
+something about you stayed with me.
+
+Every conversation, every laugh,
+every little moment made me feel closer to you.
+
+You’re someone I genuinely care about,
+someone who feels special in my life 💖
+
+I’m really grateful for you —
+today, tomorrow, always.
+
+— Navjot ❤️
+`;
+
+let index = 0;
+let typingStarted = false;
+
+function typeWriter() {
+    if (index < message.length) {
+        document.getElementById("typewriter").innerHTML +=
+            message.charAt(index) === "\n" ? "<br>" : message.charAt(index);
+        index++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+/* Floating hearts */
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 400);
+}
+
+/* Start effects on slide 5 */
+const observer = new MutationObserver(() => {
+    if (slides[4].classList.contains("active") && !typingStarted) {
+        typingStarted = true;
+        typeWriter();
+        startHearts();
+    }
+});
+slides.forEach(slide => observer.observe(slide, { attributes: true }));
+</script>
+
+</body>
+</html>
